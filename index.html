@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mereilen Satanova</title>
+  <meta name="description" content="Mereilen Satanova — second-year Finance student at KIMEP University.">
+  <!-- Fonts (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
+  <!-- Shared stylesheet for every page -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===== HEADER + MENU (identical on all pages; only aria-current moves) ===== -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">Mereilen <span>Satanova</span></a>
+      <nav aria-label="Main menu">
+        <ul class="nav">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="cv.html">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="kicker">Finance student · KIMEP University</p>
+          <h1>Mereilen Satanova</h1>
+
+          <!-- ✏️ EDITABLE: personal introduction. Rewrite it in your own words. -->
+          <p class="intro">
+            I'm a second-year Finance student at KIMEP University, and my goal
+            is to work as a marketer in a great company. For a year I also
+            coached rhythmic gymnastics for young girls.
+          </p>
+          <!-- end of editable introduction -->
+
+          <div class="btn-row">
+            <a class="btn btn-main" href="projects.html">See my projects</a>
+            <a class="btn btn-line" href="cv.html">View my CV</a>
+          </div>
+        </div>
+
+        <!-- Decorative gymnastics ribbon (hidden from screen readers) -->
+        <svg class="ribbon" viewBox="0 0 420 360" aria-hidden="true" focusable="false">
+          <path stroke-width="3"   d="M20 300 C 90 330, 120 220, 70 190 S 40 90, 140 80 S 300 170, 250 230 S 150 290, 210 180 S 360 40, 400 60"/>
+          <path stroke-width="1.2" opacity=".45" d="M30 316 C 105 340, 140 228, 88 196 S 58 104, 152 96 S 312 184, 262 244 S 166 300, 224 194 S 368 58, 404 76"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===== AT A GLANCE ===== -->
+    <section class="facts" aria-label="At a glance">
+      <div class="wrap">
+        <dl>
+          <div><dt>Studying</dt><dd>Finance, 2nd year</dd></div>
+          <div><dt>University</dt><dd>KIMEP University</dd></div>
+          <div><dt>Experience</dt><dd>Rhythmic gymnastics coach</dd></div>
+          <div><dt>Goal</dt><dd>A career in marketing</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER (identical on all pages) ===== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Mereilen Satanova</p>
+      <p>KIMEP University · GEN1203 Business Computer and AI Applications</p>
+    </div>
+  </footer>
+</body>
+</html>

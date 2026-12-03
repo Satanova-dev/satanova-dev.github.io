@@ -1,0 +1,266 @@
+/* ==========================================================
+   Mereilen Satanova — personal website (GEN1203, Assessment 3)
+   One shared stylesheet for all four pages.
+
+   VOICE:   calm, elegant, honest — a student portfolio
+   IDEA:    an editorial page with a gymnastics ribbon line
+   PICTURE: one hand-drawn SVG ribbon on the Home page
+   COLOUR:  near-white paper, dark ink, one berry accent
+   TYPE:    Newsreader (headings) + Instrument Sans (text)
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. COLOURS AND FONTS
+   ✏️ EDITABLE: change the values below to restyle the whole
+   site at once. --accent is the main colour (buttons, links,
+   active menu item, ribbon). Check contrast after changing it:
+   https://webaim.org/resources/contrastchecker/
+   ---------------------------------------------------------- */
+:root {
+  --paper:  #FBFAF7;   /* page background            */
+  --ink:    #1C1A22;   /* main text                  */
+  --muted:  #5F5A66;   /* secondary text             */
+  --line:   #E4E0DA;   /* thin dividing lines        */
+  --accent: #8C2F5A;   /* main colour (berry)        */
+  --accent-soft: #F4E9EE; /* light tint of the accent */
+
+  --font-head: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: "Instrument Sans", "Segoe UI", Arial, sans-serif;
+
+  --max: 1100px;       /* maximum content width      */
+}
+
+
+/* ----------------------------------------------------------
+   2. BASE
+   ---------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.6 var(--font-body);
+  overflow-x: clip;            /* no sideways scrolling on phones */
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* Visible outline for keyboard users */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  font-weight: 500;
+  line-height: 1.1;
+  text-wrap: balance;
+  margin: 0 0 .5em;
+}
+h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+h3 { font-size: 1.3rem; }
+
+p { margin: 0 0 1em; max-width: 64ch; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 max(5vw, 18px); }
+
+/* Text only for screen readers */
+.sr-only { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Skip link: lets keyboard users jump past the menu */
+.skip {
+  position: absolute; left: -999px; top: 8px;
+  background: var(--ink); color: #fff; padding: 8px 14px; z-index: 10;
+}
+.skip:focus { left: 8px; }
+
+
+/* ----------------------------------------------------------
+   3. HEADER AND MENU (same on every page)
+   The current page gets aria-current="page" in the HTML,
+   which this CSS turns into the underlined active item.
+   ---------------------------------------------------------- */
+.site-header { border-bottom: 1px solid var(--line); }
+.site-header .wrap {
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 10px 28px;
+  padding-top: 18px; padding-bottom: 18px;
+}
+.logo {
+  font-family: var(--font-head); font-size: 1.35rem;
+  color: var(--ink); text-decoration: none;
+}
+.logo span { color: var(--accent); }
+
+.nav { display: flex; flex-wrap: wrap; gap: 4px 6px; list-style: none; margin: 0; padding: 0; }
+.nav a {
+  display: inline-block; padding: 10px 12px;
+  color: var(--ink); text-decoration: none; font-size: .95rem;
+  border-bottom: 2px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+.nav a:hover { color: var(--accent); }
+.nav a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
+
+
+/* ----------------------------------------------------------
+   4. BUTTONS
+   ---------------------------------------------------------- */
+.btn {
+  display: inline-block; padding: 12px 22px; min-height: 46px;
+  border: 1.5px solid var(--accent); border-radius: 3px;
+  font: 500 .95rem var(--font-body); text-decoration: none; cursor: pointer;
+  transition: background .2s, color .2s, transform .2s;
+}
+.btn-main { background: var(--accent); color: #fff; }
+.btn-main:hover { background: var(--ink); border-color: var(--ink); }
+.btn-line { background: transparent; color: var(--accent); }
+.btn-line:hover { background: var(--accent-soft); }
+.btn:hover { transform: translateY(-1px); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.6em; }
+
+
+/* ----------------------------------------------------------
+   5. HOME PAGE
+   ---------------------------------------------------------- */
+.hero { padding: clamp(40px, 7vw, 96px) 0 clamp(32px, 5vw, 64px); }
+.hero .wrap {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 40px; align-items: center;
+}
+.kicker { color: var(--muted); font-size: 1rem; margin-bottom: .8em; }
+.intro { font-size: 1.2rem; line-height: 1.55; }
+
+.ribbon { width: 100%; height: auto; }
+.ribbon path { fill: none; stroke: var(--accent); stroke-linecap: round; }
+
+/* "At a glance" facts under the hero */
+.facts { border-top: 1px solid var(--line); }
+.facts dl {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0; margin: 0;
+}
+.facts dl > div { padding: 24px 20px 28px 0; border-right: 1px solid var(--line); }
+.facts dl > div:last-child { border-right: 0; }
+.facts dl > div + div { padding-left: 20px; }
+.facts dt { color: var(--muted); font-size: .85rem; margin-bottom: 4px; }
+.facts dd { margin: 0; font-family: var(--font-head); font-size: 1.2rem; line-height: 1.3; }
+
+
+/* ----------------------------------------------------------
+   6. INNER PAGES (About, Projects, CV)
+   ---------------------------------------------------------- */
+.page-head { padding: clamp(36px, 6vw, 72px) 0 12px; }
+.lead { font-size: 1.2rem; color: var(--muted); }
+
+/* Two-column section: label on the left, text on the right */
+.section {
+  display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 12px 40px; padding: 32px 0; border-top: 1px solid var(--line);
+}
+.section h2 { font-size: 1.4rem; }
+.section:last-of-type { margin-bottom: 40px; }
+
+
+/* ----------------------------------------------------------
+   7. PROJECT CARDS
+   ---------------------------------------------------------- */
+.projects { display: grid; gap: 56px; padding: 24px 0 64px; }
+.project {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 36px; align-items: start;
+  padding-top: 32px; border-top: 1px solid var(--line);
+}
+.project .tag { color: var(--accent); font-size: .9rem; margin-bottom: .4em; }
+
+/* The screenshot is a button so it works with keyboard too */
+.shot {
+  position: relative; display: block; width: 100%; padding: 0; margin: 0;
+  border: 1px solid var(--line); background: #fff; cursor: zoom-in;
+  transition: box-shadow .25s, transform .25s;
+}
+.shot:hover { box-shadow: 0 10px 28px rgba(28, 26, 34, .12); transform: translateY(-2px); }
+.shot img { width: 100%; }
+.caption { color: var(--muted); font-size: .85rem; margin-top: 8px; }
+.swipe-hint { display: none; }
+
+.qa { margin: 0; }
+.qa dt { font-weight: 600; font-size: .9rem; color: var(--muted); margin-top: 14px; }
+.qa dd { margin: 2px 0 0; }
+
+/* Enlarged screenshot (uses the HTML <dialog> element) */
+.viewer {
+  border: 0; padding: 0; background: transparent;
+  max-width: min(96vw, 1400px); max-height: 92vh;
+}
+.viewer::backdrop { background: rgba(20, 18, 24, .85); }
+.viewer img { max-height: 84vh; width: auto; margin: 0 auto; background: #fff; }
+.viewer-close {
+  display: block; margin: 0 0 8px auto; min-height: 44px; padding: 8px 16px;
+  background: #fff; color: var(--ink); border: 0; border-radius: 3px;
+  font: 500 .95rem var(--font-body); cursor: pointer;
+}
+
+
+/* ----------------------------------------------------------
+   8. CV PAGE
+   ---------------------------------------------------------- */
+.cv-entry + .cv-entry { margin-top: 18px; }
+.cv-entry h3 { margin-bottom: .2em; }
+.cv-meta { color: var(--muted); font-size: .95rem; margin-bottom: .4em; }
+.plain-list { margin: 0; padding-left: 1.1em; }
+.plain-list li { margin-bottom: 6px; }
+
+
+/* ----------------------------------------------------------
+   9. FOOTER (same on every page)
+   ---------------------------------------------------------- */
+.site-footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: .9rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.site-footer p { margin: 0; }
+
+
+/* ----------------------------------------------------------
+   10. TABLETS AND PHONES
+   ---------------------------------------------------------- */
+@media (max-width: 860px) {
+  .hero .wrap, .project { grid-template-columns: minmax(0, 1fr); }
+  .ribbon { max-width: 420px; }
+  .facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts dl > div:nth-child(2) { border-right: 0; }
+  .facts dl > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .facts dl > div:nth-child(odd) { padding-left: 0; }
+  .facts dl > div:nth-child(even) { padding-left: 16px; }
+}
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .section { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .nav a { padding: 10px 8px; }
+  .facts dl > div { padding-right: 12px; }
+  /* Wide screenshot: keep it readable and let the user swipe sideways */
+  .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .scroll-x .shot { width: 680px; }
+  .swipe-hint { display: block; }
+  /* Enlarged view on phones: full width, swipe to see the rest */
+  .viewer { overflow: auto; max-width: 100vw; }
+  .viewer img.wide { width: 1000px; max-width: none; max-height: none; }
+  .intro { font-size: 1.1rem; }
+  .ribbon { max-width: 280px; margin: 0 auto; }
+}
+
+/* Respect users who turn off animations */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* CV printing: hide menu and buttons */
+@media print {
+  .site-header, .site-footer, .btn-row, .skip { display: none; }
+  body { background: #fff; font-size: 12pt; }
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Mereilen Satanova</title>
+  <meta name="description" content="Two Excel projects from GEN1203: a PivotTable of sales by city and a Solver stocking plan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===== HEADER + MENU ===== -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">Mereilen <span>Satanova</span></a>
+      <nav aria-label="Main menu">
+        <ul class="nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="cv.html">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <h1>Projects</h1>
+      <p class="lead">
+        Two pieces of my own work from GEN1203 Business Computer and AI
+        Applications. Click or tap a picture to see the full photo.
+      </p>
+    </div>
+
+    <div class="projects">
+
+      <!-- ===== PROJECT 1: PivotTable ===== -->
+      <article class="project">
+        <figure style="margin:0">
+          <!-- data-full = the larger image that opens in the viewer -->
+          <button class="shot" type="button" data-full="pivot-full.jpg">
+            <span class="sr-only">Open full photo. </span>
+            <img src="pivot-table.jpg" width="420" height="330" loading="lazy"
+                 alt="Excel PivotTable showing Sum of Total by city: Almaty 14,665,000; Aralsk 5,106,000; Astana 6,424,000; Shymkent 5,058,000; #N/A 12,800; Grand Total 31,265,800.">
+          </button>
+          <figcaption class="caption">PivotTable, Excel</figcaption>
+        </figure>
+        <div>
+          <p class="tag">PivotTable</p>
+          <h2>Sales by city</h2>
+          <!-- ✏️ EDITABLE: project explanation (question, what I did, what I found) -->
+          <dl class="qa">
+            <dt>Question</dt>
+            <dd>Which city brought in the most sales?</dd>
+            <dt>What I did</dt>
+            <dd>I built a PivotTable that adds up the Total column for each city.</dd>
+            <dt>What I found</dt>
+            <dd>
+              Almaty is the biggest city by far: 14,665,000 KZT out of a grand
+              total of 31,265,800 KZT, almost half. One row shows #N/A
+              (12,800 KZT), which means a lookup could not find the city for
+              that record.
+            </dd>
+          </dl>
+        </div>
+      </article>
+
+      <!-- ===== PROJECT 2: Solver ===== -->
+      <article class="project">
+        <figure style="margin:0">
+          <div class="scroll-x">
+          <button class="shot" type="button" data-full="solver-full.jpg" data-wide="yes">
+            <span class="sr-only">Open full photo. </span>
+            <img src="solver-table.jpg" width="975" height="278" loading="lazy"
+                 alt="Excel worksheet for a Solver problem: Galaxy A55, AirPods 4 and 65W Charger with cost, profit, shelf space and sales limits. Solver stocks 2, 40 and 60 units, spending 3,350,000 for 1,998,000 profit and using all 150 shelf spaces. Budget 4,000,000.">
+          </button>
+          </div>
+          <figcaption class="caption">Solver, Excel <span class="swipe-hint">Swipe sideways to see the whole table.</span></figcaption>
+        </figure>
+        <div>
+          <p class="tag">Solver</p>
+          <h2>Stocking a phone shop</h2>
+          <!-- ✏️ EDITABLE: project explanation (question, what I did, what I found) -->
+          <dl class="qa">
+            <dt>Question</dt>
+            <dd>
+              With a 4,000,000 KZT budget and 150 shelf spaces, how many
+              Galaxy A55 phones, AirPods 4 and 65W chargers should a shop stock
+              to make the most profit?
+            </dd>
+            <dt>What I did</dt>
+            <dd>
+              I entered the cost, profit, shelf space and sales limit for each
+              product and used Solver to choose the quantities.
+            </dd>
+            <dt>What I found</dt>
+            <dd>
+              The best plan is 2 phones, 40 AirPods and 60 chargers, which gives
+              1,998,000 KZT profit. It uses all 150 shelf spaces but only
+              3,350,000 KZT of the budget, so shelf space, not money, is the
+              real limit.
+            </dd>
+          </dl>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Enlarged screenshot viewer (opened by script.js) -->
+  <dialog class="viewer" id="viewer" aria-label="Enlarged screenshot">
+    <button class="viewer-close" type="button" id="viewer-close">Close ✕</button>
+    <img id="viewer-img" alt="">
+  </dialog>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Mereilen Satanova</p>
+      <p>KIMEP University · GEN1203 Business Computer and AI Applications</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
